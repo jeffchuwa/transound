@@ -1,6 +1,6 @@
 [package]
 name = "transound"
-version = "0.1.1"
+version = "0.1.2"
 description = "Transcribe recordings, optimize the transcript and summarize it in any language"
 authors = ["jeffchuwa"]
 license = "MIT"
