@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Menu } from "@tauri-apps/api/menu";
 import { useTranslation } from "react-i18next";
 import type { ProjectMeta } from "../api";
 import { formatDuration } from "../markdown";
@@ -22,11 +23,22 @@ export default function Sidebar(props: {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onChoose: () => void;
+  onDelete: (p: ProjectMeta) => void;
 }) {
   const { t, i18n } = useTranslation();
   const { settings, keys, openSettings } = useApp();
   const needsKey = missingKey(settings, keys);
   const [q, setQ] = useState("");
+
+  const showContextMenu = async (e: React.MouseEvent, p: ProjectMeta) => {
+    e.preventDefault();
+    props.onSelect(p.id);
+    const busy = p.status === "running" || p.status === "queued";
+    const menu = await Menu.new({
+      items: [{ id: "delete", text: t("sidebar.deleteRecording"), enabled: !busy, action: () => props.onDelete(p) }],
+    });
+    await menu.popup();
+  };
   const groups = useMemo(() => {
     const filtered = props.projects.filter((p) => !q || p.title.toLowerCase().includes(q.toLowerCase()));
     const out: Record<string, ProjectMeta[]> = { today: [], yesterday: [], earlier: [] };
@@ -63,6 +75,7 @@ export default function Sidebar(props: {
                   key={p.id}
                   className={`project-item ${p.id === props.selectedId ? "selected" : ""}`}
                   onClick={() => props.onSelect(p.id)}
+                  onContextMenu={(e) => showContextMenu(e, p)}
                   title={p.sourceName}
                 >
                   <StatusDot status={p.status} />

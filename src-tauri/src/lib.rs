@@ -13,8 +13,7 @@ mod settings;
 mod state;
 mod text;
 
-use state::AppState;
-use std::sync::atomic::{AtomicBool, Ordering};
+use state::{AppState, OpenQueue};
 use std::sync::{Arc, Mutex, RwLock};
 use tauri::{Emitter, Manager, RunEvent, WindowEvent};
 
@@ -33,12 +32,14 @@ fn deliver_opens(app: &tauri::AppHandle, paths: Vec<String>) {
     if paths.is_empty() {
         return;
     }
-    let Some(state) = app.try_state::<Arc<AppState>>() else { return };
-    if state.ui_ready.load(Ordering::Relaxed) {
+    let queue = app.state::<Mutex<OpenQueue>>();
+    let mut q = queue.lock().unwrap();
+    if q.ui_ready {
         let _ = app.emit("open-files", paths);
     } else {
-        state.pending_opens.lock().unwrap().extend(paths);
+        q.paths.extend(paths);
     }
+    drop(q);
     show_main(app);
 }
 
@@ -50,6 +51,7 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
+        .manage(Mutex::new(OpenQueue::default()))
         .setup(|app| {
             let data_dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&data_dir)?;
@@ -65,8 +67,6 @@ pub fn run() {
                 queue: tx,
                 cancels: Mutex::new(Default::default()),
                 running: Mutex::new(None),
-                pending_opens: Mutex::new(Vec::new()),
-                ui_ready: AtomicBool::new(false),
             });
             pipeline::recover_interrupted(&state);
             app.manage(state.clone());

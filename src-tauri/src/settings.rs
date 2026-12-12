@@ -113,6 +113,8 @@ pub struct Settings {
     pub custom_templates: Vec<CustomTemplate>,
     pub prompt_overrides: BTreeMap<String, String>,
     pub auto_check_updates: bool,
+    /// Download and install found updates in the background; they apply on the next launch.
+    pub auto_install_updates: bool,
     pub notify_on_finish: bool,
 }
 
@@ -138,6 +140,7 @@ impl Default for Settings {
             custom_templates: vec![],
             prompt_overrides: BTreeMap::new(),
             auto_check_updates: true,
+            auto_install_updates: true,
             notify_on_finish: true,
         }
     }

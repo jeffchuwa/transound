@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
+import { ask } from "@tauri-apps/plugin-dialog";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { api, toError, type Bootstrap, type ProjectData, type ProjectMeta, type ProviderId, type Settings } from "./api";
 import i18n, { describeError } from "./i18n";
 import { AppContext, defaultRequest, missingKey, type AppContextValue, type RunMode, type SettingsTab } from "./context";
 import { AUDIO_EXTENSIONS } from "./constants";
-import { checkForUpdate, installUpdate, type UpdateState } from "./updater";
+import { checkForUpdate, installUpdate, relaunchApp, type UpdateState } from "./updater";
 import Sidebar from "./components/Sidebar";
 import ProjectView from "./components/ProjectView";
 import Welcome from "./components/Welcome";
@@ -208,16 +209,43 @@ export default function App() {
 
   const busy = projects.some((p) => p.status === "queued" || p.status === "running");
 
-  const doInstall = useCallback(async () => {
+  const download = useCallback(async (relaunchAfter: boolean) => {
     if (update.kind !== "available") return;
     const u = update.update;
     setUpdate({ kind: "downloading", update: u, percent: 0 });
     try {
       await installUpdate(u, (p) => setUpdate({ kind: "downloading", update: u, percent: p }));
+      if (relaunchAfter) await relaunchApp();
+      else setUpdate({ kind: "installed", version: u.version });
     } catch (e) {
       setUpdate({ kind: "error", message: String(e) });
     }
   }, [update]);
+  const doInstall = useCallback(() => download(true), [download]);
+
+  // Automatic install: once an update is found and nothing is processing, install it in the
+  // background. It takes effect on the next launch; the banner offers to restart now.
+  const autoTried = useRef<string | null>(null);
+  useEffect(() => {
+    if (update.kind !== "available" || busy || !settings?.autoInstallUpdates) return;
+    if (autoTried.current === update.update.version) return; // a failed attempt isn't retried until next launch
+    autoTried.current = update.update.version;
+    download(false);
+  }, [update, busy, settings?.autoInstallUpdates, download]);
+
+  const deleteProject = useCallback(async (meta: ProjectMeta) => {
+    if (!(await ask(t("project.deleteConfirm", { title: meta.title }), { kind: "warning", okLabel: t("common.delete"), cancelLabel: t("common.cancel") }))) return false;
+    try {
+      await api.deleteProject(meta.id);
+      if (selectedRef.current === meta.id) setSelectedId(null);
+      await refreshList();
+      return true;
+    } catch (e) {
+      showToast(describeError(toError(e)).title);
+      return false;
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t]);
 
   if (!boot || !settings || !keys) return <div className="boot" />;
 
@@ -233,6 +261,7 @@ export default function App() {
     setKeys,
     openSettings: (tab = "general") => setSettingsTab(tab),
     openRunSheet: (ids, mode) => setRunSheet({ ids, mode }),
+    deleteProject,
     toast: showToast,
   };
 
@@ -246,21 +275,18 @@ export default function App() {
           selectedId={selectedId}
           onSelect={setSelectedId}
           onChoose={chooseFiles}
+          onDelete={deleteProject}
         />
         <main className="main">
           <div className="titlebar-drag" data-tauri-drag-region />
           {update.kind !== "idle" && update.kind !== "none" && update.kind !== "checking" && !bannerHidden && (
-            <UpdateBanner state={update} busy={busy} onInstall={doInstall} onLater={() => setBannerHidden(true)} />
+            <UpdateBanner state={update} busy={busy} onInstall={doInstall} onRelaunch={relaunchApp} onLater={() => setBannerHidden(true)} />
           )}
           {selected ? (
             <ProjectView
               key={selected.meta.id}
               data={selected}
               live={live}
-              onDeleted={async () => {
-                setSelectedId(null);
-                await refreshList();
-              }}
               onRenamed={(m) => setProjects((ps) => ps.map((p) => (p.id === m.id ? m : p)))}
               onReload={() => reloadProject(selected.meta.id)}
             />

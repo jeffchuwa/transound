@@ -7,12 +7,15 @@ export type UpdateState =
   | { kind: "none" }
   | { kind: "available"; update: Update }
   | { kind: "downloading"; update: Update; percent: number }
+  | { kind: "installed"; version: string }
   | { kind: "error"; message: string };
 
 export async function checkForUpdate(): Promise<Update | null> {
   return await check();
 }
 
+/** Download and install over the current app. The running copy keeps going; the new
+ *  version starts on the next launch (or after `relaunchApp`). */
 export async function installUpdate(update: Update, onProgress: (p: number) => void): Promise<void> {
   let total = 0;
   let got = 0;
@@ -23,5 +26,8 @@ export async function installUpdate(update: Update, onProgress: (p: number) => v
       if (total > 0) onProgress(Math.round((got / total) * 100));
     }
   });
+}
+
+export async function relaunchApp(): Promise<void> {
   await relaunch();
 }

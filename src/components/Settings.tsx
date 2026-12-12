@@ -281,6 +281,7 @@ function Updates(props: { update: UpdateState; onCheck: () => void; onInstall: (
         </div>
       </div>
       <label className="check"><input type="checkbox" checked={s.autoCheckUpdates} onChange={(e) => set({ autoCheckUpdates: e.target.checked })} />{t("settings.autoUpdate")}</label>
+      <label className="check sub"><input type="checkbox" checked={s.autoCheckUpdates && s.autoInstallUpdates} disabled={!s.autoCheckUpdates} onChange={(e) => set({ autoInstallUpdates: e.target.checked })} />{t("settings.autoInstall")}</label>
       <div className="row gap">
         <button onClick={props.onCheck} disabled={u.kind === "checking" || u.kind === "downloading"}>{t("settings.checkNow")}</button>
         {u.kind === "checking" && <span className="muted small">{t("settings.checking")}</span>}
@@ -292,6 +293,7 @@ function Updates(props: { update: UpdateState; onCheck: () => void; onInstall: (
           </>
         )}
         {u.kind === "downloading" && <span className="muted small">{t("update.downloading", { p: u.percent })}</span>}
+        {u.kind === "installed" && <span className="ok-text small">{t("update.installed", { v: u.version })}</span>}
         {u.kind === "error" && <span className="warn-text small">{t("update.failed", { msg: u.message })}</span>}
       </div>
       <button className="link" onClick={() => openUrl(REPO)}>{t("settings.website")} ↗</button>

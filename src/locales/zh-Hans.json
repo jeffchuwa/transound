@@ -37,7 +37,8 @@
     "choose": "或点按选择文件",
     "today": "今天",
     "yesterday": "昨天",
-    "earlier": "更早"
+    "earlier": "更早",
+    "deleteRecording": "删除录音…"
   },
   "status": {
     "new": "未开始",
@@ -205,7 +206,8 @@
     "checking": "正在检查…",
     "website": "源代码与发布页",
     "privacy": "音频和文字只会发送给你在每个步骤选择的服务商。Transound 没有自己的服务器，不收集任何数据。",
-    "keyOptional": "未设置密钥（可选）"
+    "keyOptional": "未设置密钥（可选）",
+    "autoInstall": "自动下载并安装更新"
   },
   "update": {
     "available": "Transound {{v}} 已发布。",
@@ -214,7 +216,10 @@
     "later": "稍后",
     "downloading": "正在下载… {{p}}%",
     "busy": "当前任务完成后即可更新。",
-    "failed": "更新失败：{{msg}}"
+    "failed": "更新失败：{{msg}}",
+    "installed": "Transound {{v}} 已安装，下次打开时生效。",
+    "restart": "立即重新启动",
+    "restartLater": "当前任务完成后再重新启动。"
   },
   "errors": {
     "no_key": {

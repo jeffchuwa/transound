@@ -10,7 +10,6 @@ use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use tauri::Emitter;
-use std::sync::atomic::Ordering;
 use std::sync::Arc;
 use tauri::{AppHandle, State};
 
@@ -248,9 +247,10 @@ pub fn builtin_prompts() -> Vec<prompts::PromptDef> {
 
 /// Called once by the UI after it subscribed to events; returns files opened before that.
 #[tauri::command]
-pub fn ui_ready(state: S) -> Vec<String> {
-    state.ui_ready.store(true, Ordering::Relaxed);
-    std::mem::take(&mut *state.pending_opens.lock().unwrap())
+pub fn ui_ready(queue: tauri::State<'_, std::sync::Mutex<crate::state::OpenQueue>>) -> Vec<String> {
+    let mut q = queue.lock().unwrap();
+    q.ui_ready = true;
+    std::mem::take(&mut q.paths)
 }
 
 #[tauri::command]

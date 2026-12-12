@@ -16,9 +16,14 @@ pub struct AppState {
     pub queue: UnboundedSender<Job>,
     pub cancels: Mutex<HashMap<String, Arc<AtomicBool>>>,
     pub running: Mutex<Option<String>>,
-    /// Files opened from Finder before the UI was ready to receive them.
-    pub pending_opens: Mutex<Vec<String>>,
-    pub ui_ready: AtomicBool,
+}
+
+/// Files opened from Finder, held until the UI can receive them. Managed on the builder,
+/// not in setup: on a cold launch macOS delivers the files before setup has run.
+#[derive(Default)]
+pub struct OpenQueue {
+    pub ui_ready: bool,
+    pub paths: Vec<String>,
 }
 
 impl AppState {

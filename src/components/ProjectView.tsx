@@ -45,12 +45,11 @@ function firstError(meta: ProjectMeta) {
 export default function ProjectView(props: {
   data: ProjectData;
   live: Record<string, string>;
-  onDeleted: () => void;
   onRenamed: (m: ProjectMeta) => void;
   onReload: () => void;
 }) {
   const { t } = useTranslation();
-  const { settings, uiLang, openRunSheet, toast } = useApp();
+  const { settings, uiLang, openRunSheet, toast, deleteProject } = useApp();
   const providerLabel = (p: string) =>
     p === "compatible" && settings.providers.compatible.name ? settings.providers.compatible.name : PROVIDER_NAMES[p as ProviderId] ?? p;
   const { meta } = props.data;
@@ -140,15 +139,7 @@ export default function ProjectView(props: {
     { label: t("project.addLanguage"), onClick: () => openRunSheet([meta.id], "addLanguage"), disabled: !meta.transcript },
   ];
 
-  const remove = async () => {
-    if (!(await ask(t("project.deleteConfirm", { title: meta.title }), { kind: "warning", okLabel: t("common.delete"), cancelLabel: t("common.cancel") }))) return;
-    try {
-      await api.deleteProject(meta.id);
-      props.onDeleted();
-    } catch (e) {
-      toast(describeError(toError(e)).title);
-    }
-  };
+  const remove = () => deleteProject(meta);
 
   const reveal = async () => api.revealPath(await api.projectDir(meta.id));
 

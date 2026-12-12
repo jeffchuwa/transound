@@ -267,3 +267,5 @@ details.inline summary { display: inline; cursor: pointer; color: var(--accent);
   .markdown { max-width: none; padding: 0; }
   .markdown a.ts { background: none; color: #666; }
 }
+.check.sub { margin-left: 22px; }
+.check input:disabled + * , .check:has(input:disabled) { opacity: .55; cursor: default; }

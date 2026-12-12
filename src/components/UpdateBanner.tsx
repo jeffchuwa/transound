@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { UpdateState } from "../updater";
 
-export default function UpdateBanner(props: { state: UpdateState; busy: boolean; onInstall: () => void; onLater: () => void }) {
+export default function UpdateBanner(props: { state: UpdateState; busy: boolean; onInstall: () => void; onRelaunch: () => void; onLater: () => void }) {
   const { t } = useTranslation();
   const s = props.state;
   if (s.kind === "error") {
@@ -9,6 +9,21 @@ export default function UpdateBanner(props: { state: UpdateState; busy: boolean;
       <div className="banner error">
         <span>{t("update.failed", { msg: s.message })}</span>
         <button onClick={props.onLater}>{t("common.close")}</button>
+      </div>
+    );
+  }
+  if (s.kind === "installed") {
+    return (
+      <div className="banner">
+        <span><strong>{t("update.installed", { v: s.version })}</strong></span>
+        {props.busy ? (
+          <span className="muted">{t("update.restartLater")}</span>
+        ) : (
+          <span className="row gap">
+            <button onClick={props.onLater}>{t("update.later")}</button>
+            <button className="primary" onClick={props.onRelaunch}>{t("update.restart")}</button>
+          </span>
+        )}
       </div>
     );
   }

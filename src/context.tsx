@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Bootstrap, ProviderId, RunRequest, Settings } from "./api";
+import type { Bootstrap, ProjectMeta, ProviderId, RunRequest, Settings } from "./api";
 
 export type RunMode = "full" | "transcribe" | "optimize" | "summary" | "addLanguage";
 export type SettingsTab = "general" | "providers" | "defaults" | "prompts" | "updates";
@@ -13,6 +13,8 @@ export interface AppContextValue {
   setKeys: (k: Record<ProviderId, boolean>) => void;
   openSettings: (tab?: SettingsTab) => void;
   openRunSheet: (ids: string[], mode: RunMode) => void;
+  /** Asks for confirmation; true when the recording was deleted. */
+  deleteProject: (meta: ProjectMeta) => Promise<boolean>;
   toast: (msg: string, action?: { label: string; run: () => void }) => void;
 }
 

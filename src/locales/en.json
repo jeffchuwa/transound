@@ -37,7 +37,8 @@
     "choose": "or click to choose",
     "today": "Today",
     "yesterday": "Yesterday",
-    "earlier": "Earlier"
+    "earlier": "Earlier",
+    "deleteRecording": "Delete Recording…"
   },
   "status": {
     "new": "Not started",
@@ -205,7 +206,8 @@
     "checking": "Checking…",
     "website": "Source code & releases",
     "privacy": "Your audio and text go only to the provider you choose for each step. Transound has no servers and collects no data.",
-    "keyOptional": "No key (optional)"
+    "keyOptional": "No key (optional)",
+    "autoInstall": "Download and install updates automatically"
   },
   "update": {
     "available": "Transound {{v}} is available.",
@@ -214,7 +216,10 @@
     "later": "Later",
     "downloading": "Downloading… {{p}}%",
     "busy": "You can update once the current job finishes.",
-    "failed": "Update failed: {{msg}}"
+    "failed": "Update failed: {{msg}}",
+    "installed": "Transound {{v}} is installed and starts the next time you open the app.",
+    "restart": "Restart Now",
+    "restartLater": "Restart after the current job finishes."
   },
   "errors": {
     "no_key": {

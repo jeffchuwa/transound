@@ -28,6 +28,7 @@ export interface Settings {
   customTemplates: CustomTemplate[];
   promptOverrides: Record<string, string>;
   autoCheckUpdates: boolean;
+  autoInstallUpdates: boolean;
   notifyOnFinish: boolean;
 }
 
