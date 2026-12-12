@@ -70,7 +70,8 @@ TGZ_NAME="Transound_${VERSION}_aarch64.app.tar.gz"
 TGZ="$OUT/$TGZ_NAME"
 COPYFILE_DISABLE=1 tar -czf "$TGZ" -C "$(dirname "$APP")" Transound.app
 rm -f "$TGZ.sig"
-npx tauri signer sign --private-key-path "$KEY_FILE" --password "" "$TGZ" >/dev/null
+# The key is also in TAURI_SIGNING_PRIVATE_KEY for the build; the signer refuses both at once.
+env -u TAURI_SIGNING_PRIVATE_KEY npx tauri signer sign --private-key-path "$KEY_FILE" --password "" "$TGZ" >/dev/null
 [[ -s "$TGZ.sig" ]] || die "updater signature was not written"
 
 NOTES="${NOTES:-Transound $VERSION}"
