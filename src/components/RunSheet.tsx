@@ -44,24 +44,28 @@ export default function RunSheet(props: { ids: string[]; mode: RunMode; projects
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [props]);
-  const existing = props.ids.length === 1 ? Object.keys(props.projects.find((p) => p.id === props.ids[0])?.summaries ?? {}) : [];
+  const project = props.ids.length === 1 ? props.projects.find((p) => p.id === props.ids[0]) : undefined;
+  const existing = Object.keys(project?.summaries ?? {});
+  const hasTranscript = props.ids.some((id) => props.projects.find((p) => p.id === id)?.transcript);
+  const again = mode === "again";
 
-  const [doTranscribe] = useState(mode === "full" || mode === "transcribe");
+  // Re-processing reuses the transcript unless asked: re-transcribing costs more and replaces it.
+  const [doTranscribe, setDoTranscribe] = useState(mode === "full" || mode === "transcribe" || (again && !hasTranscript));
   const [tProvider, setTProvider] = useState<ProviderId>(settings.transcribe.provider);
   const [tModel, setTModel] = useState(settings.transcribe.model);
   const [language, setLanguage] = useState(settings.language);
   const [diarize, setDiarize] = useState(settings.diarize);
 
-  const [doOptimize, setDoOptimize] = useState(mode === "optimize" || (mode === "full" && settings.autoOptimize));
+  const [doOptimize, setDoOptimize] = useState(mode === "optimize" || again || (mode === "full" && settings.autoOptimize));
   const [oProvider, setOProvider] = useState<ProviderId>(settings.optimize.provider);
   const [oModel, setOModel] = useState(settings.optimize.model);
   const [style, setStyle] = useState(settings.optimizeStyle);
 
-  const [doSummary, setDoSummary] = useState(mode === "summary" || mode === "addLanguage" || (mode === "full" && settings.autoSummarize));
+  const [doSummary, setDoSummary] = useState(mode === "summary" || mode === "addLanguage" || again || (mode === "full" && settings.autoSummarize));
   const [sProvider, setSProvider] = useState<ProviderId>(settings.summarize.provider);
   const [sModel, setSModel] = useState(settings.summarize.model);
   const [template, setTemplate] = useState(settings.summaryTemplate);
-  const [languages, setLanguages] = useState<string[]>(mode === "addLanguage" ? [] : mode === "summary" && existing.length ? existing : defaultSummaryLanguages(settings, uiLang));
+  const [languages, setLanguages] = useState<string[]>(mode === "addLanguage" ? [] : (mode === "summary" || again) && existing.length ? existing : defaultSummaryLanguages(settings, uiLang));
 
   const [dontAsk, setDontAsk] = useState(false);
   const [saveDefaults, setSaveDefaults] = useState(false);
@@ -83,11 +87,11 @@ export default function RunSheet(props: { ids: string[]; mode: RunMode; projects
   };
 
   const hasKey = (p: ProviderId) => p === "compatible" || keys[p];
-  const showTranscribe = doTranscribe;
+  const showTranscribe = doTranscribe || again;
   const showOptimize = mode !== "summary" && mode !== "addLanguage";
   const showSummary = true;
   const problems = [
-    showTranscribe && !hasKey(tProvider),
+    doTranscribe && !hasKey(tProvider),
     doOptimize && !hasKey(oProvider),
     doSummary && !hasKey(sProvider),
     doSummary && languages.length === 0,
@@ -124,7 +128,7 @@ export default function RunSheet(props: { ids: string[]; mode: RunMode; projects
     }
   };
 
-  const titleKey = props.ids.length > 1 ? t("run.titleMany", { n: props.ids.length }) : t("run.title");
+  const titleKey = again ? t("run.titleAgain") : props.ids.length > 1 ? t("run.titleMany", { n: props.ids.length }) : t("run.title");
 
   return (
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && props.onClose()}>
@@ -133,7 +137,15 @@ export default function RunSheet(props: { ids: string[]; mode: RunMode; projects
 
         {showTranscribe && (
           <section className="sheet-section">
-            <h4>{t("run.transcription")}</h4>
+            <h4>
+              <label className="check">
+                {again && <input type="checkbox" checked={doTranscribe} onChange={(e) => setDoTranscribe(e.target.checked)} />}
+                {t("run.transcription")}
+              </label>
+            </h4>
+            {again && !doTranscribe && <p className="muted small">{t("run.reuseTranscript")}</p>}
+            {doTranscribe && hasTranscript && mode !== "full" && <p className="muted small">{t("run.replacesTranscript")}</p>}
+            {doTranscribe && (<>
             <div className="grid2">
               <label>{t("common.provider")}</label>
               <ProviderSelect value={tProvider} options={STT_PROVIDERS} onChange={(p) => pickProvider(p, "transcribe", setTProvider, setTModel)} />
@@ -150,6 +162,7 @@ export default function RunSheet(props: { ids: string[]; mode: RunMode; projects
               </label>
             </div>
             <KeyWarning provider={tProvider} />
+            </>)}
           </section>
         )}
 

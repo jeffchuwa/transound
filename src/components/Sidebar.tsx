@@ -26,7 +26,7 @@ export default function Sidebar(props: {
   onDelete: (p: ProjectMeta) => void;
 }) {
   const { t, i18n } = useTranslation();
-  const { settings, keys, openSettings } = useApp();
+  const { settings, keys, openSettings, openRunSheet } = useApp();
   const needsKey = missingKey(settings, keys);
   const [q, setQ] = useState("");
 
@@ -35,7 +35,11 @@ export default function Sidebar(props: {
     props.onSelect(p.id);
     const busy = p.status === "running" || p.status === "queued";
     const menu = await Menu.new({
-      items: [{ id: "delete", text: t("sidebar.deleteRecording"), enabled: !busy, action: () => props.onDelete(p) }],
+      items: [
+        { id: "again", text: t("project.processAgain"), enabled: !busy, action: () => openRunSheet([p.id], "again") },
+        { item: "Separator" },
+        { id: "delete", text: t("sidebar.deleteRecording"), enabled: !busy, action: () => props.onDelete(p) },
+      ],
     });
     await menu.popup();
   };

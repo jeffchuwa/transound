@@ -238,6 +238,7 @@ export default function App() {
     try {
       await api.deleteProject(meta.id);
       if (selectedRef.current === meta.id) setSelectedId(null);
+      setRunSheet((r) => (r && r.ids.includes(meta.id) ? null : r));
       await refreshList();
       return true;
     } catch (e) {

@@ -1,7 +1,8 @@
 import { createContext, useContext } from "react";
 import type { Bootstrap, ProjectMeta, ProviderId, RunRequest, Settings } from "./api";
 
-export type RunMode = "full" | "transcribe" | "optimize" | "summary" | "addLanguage";
+/** "full": first processing of new recordings. "again": re-process one recording, every step optional. */
+export type RunMode = "full" | "again" | "transcribe" | "optimize" | "summary" | "addLanguage";
 export type SettingsTab = "general" | "providers" | "defaults" | "prompts" | "updates";
 
 export interface AppContextValue {

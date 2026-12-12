@@ -93,7 +93,8 @@
     "removeSummaryConfirm": "移除{{lang}}摘要及其所有版本？",
     "renameHint": "点按以重命名",
     "unsaved": "有未保存的修改。",
-    "editHint": "修改会保存到当前版本，后续步骤将使用修改后的内容。"
+    "editHint": "修改会保存到当前版本，后续步骤将使用修改后的内容。",
+    "processAgain": "全部重新处理…"
   },
   "export": {
     "md": "Markdown (.md)",
@@ -124,7 +125,10 @@
     "saveDefaults": "设为默认",
     "missingKey": "尚未填写 {{provider}} 的 API 密钥。",
     "noTranscribe": "Claude 不能转写音频，请换一个服务商。",
-    "chooseLanguage": "请至少选择一种语言。"
+    "chooseLanguage": "请至少选择一种语言。",
+    "titleAgain": "重新处理",
+    "reuseTranscript": "沿用现有转写稿。勾选后将重新转写音频。",
+    "replacesTranscript": "将替换现有转写稿。之前的整理稿和摘要仍可在版本中查看。"
   },
   "styles": {
     "clean": "清理",

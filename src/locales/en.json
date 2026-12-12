@@ -93,7 +93,8 @@
     "removeSummaryConfirm": "Remove the {{lang}} summary and all its versions?",
     "renameHint": "Click to rename",
     "unsaved": "You have unsaved edits.",
-    "editHint": "Edits are saved to this version and used by later steps."
+    "editHint": "Edits are saved to this version and used by later steps.",
+    "processAgain": "Process Again…"
   },
   "export": {
     "md": "Markdown (.md)",
@@ -124,7 +125,10 @@
     "saveDefaults": "Save as defaults",
     "missingKey": "No API key for {{provider}}.",
     "noTranscribe": "Claude can't transcribe audio; choose another provider.",
-    "chooseLanguage": "Choose at least one language."
+    "chooseLanguage": "Choose at least one language.",
+    "titleAgain": "Process again",
+    "reuseTranscript": "Keeps the current transcript. Tick to transcribe the audio again.",
+    "replacesTranscript": "Replaces the current transcript. Earlier cleanups and summaries stay available as versions."
   },
   "styles": {
     "clean": "Clean",

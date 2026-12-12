@@ -133,6 +133,8 @@ export default function ProjectView(props: {
     { label: t("export.bundle"), onClick: () => exportAs("bundle"), disabled: !meta.transcript },
   ];
   const rerunItems: MenuItem[] = [
+    { label: t("project.processAgain"), onClick: () => openRunSheet([meta.id], "again") },
+    { label: "", onClick: () => {}, separator: true },
     { label: t("project.rerunTranscribe"), onClick: () => openRunSheet([meta.id], "transcribe") },
     { label: t("project.rerunOptimize"), onClick: () => openRunSheet([meta.id], "optimize"), disabled: !meta.transcript },
     { label: t("project.rerunSummary"), onClick: () => openRunSheet([meta.id], "summary"), disabled: !meta.transcript },
