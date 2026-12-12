@@ -29,7 +29,7 @@ pub const OPTIMIZE_CONTEXT: &str = "For continuity only (do not repeat it), the 
 
 pub const SUMMARY_SYSTEM: &str = r#"You write summaries of transcripts of recordings.
 
-Write the summary in {{language}}, regardless of the language of the transcript.
+Write the summary in {{language}}, regardless of the language of the transcript. This includes the section headings: the template names them in English, so translate them into {{language}}.
 
 Rules:
 - Use only information from the transcript. Never invent facts, names, numbers or decisions.

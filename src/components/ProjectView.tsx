@@ -6,7 +6,7 @@ import { api, toError, type ArtifactKind, type ProjectData, type ProjectMeta, ty
 import { useApp } from "../context";
 import { describeError } from "../i18n";
 import { languageName, PROVIDER_NAMES } from "../constants";
-import type { ProviderId } from "../api";
+import type { ProviderId, Settings } from "../api";
 import { formatBytes, formatDuration } from "../markdown";
 import PipelineBar from "./PipelineBar";
 import DocView from "./DocView";
@@ -14,16 +14,25 @@ import ErrorBox from "./ErrorBox";
 import Menu, { type MenuItem } from "./Menu";
 import { FolderIcon, TrashIcon } from "./Icons";
 
-/** What to re-run after a failure: only the steps that didn't finish. */
-function retryRequest(meta: ProjectMeta): RunRequest | null {
+/** What to re-run after a failure: only the steps that didn't finish. A step that failed
+ *  because its model doesn't exist would fail again, so it retries with today's default model. */
+function retryRequest(meta: ProjectMeta, settings: Settings): RunRequest | null {
   const r = meta.lastRun;
   if (!r) return null;
   const st = meta.steps;
+  const gone = (s?: { error?: { code: string } | null }) => s?.error?.code === "model_not_found";
   const langs = r.summaries ? r.summaries.languages.filter((l) => st.summaries[l]?.status !== "done") : [];
+  const summariesGone = langs.some((l) => gone(st.summaries[l]));
   const req: RunRequest = {
-    transcribe: r.transcribe && (st.transcribe.status !== "done" || !meta.transcript) ? r.transcribe : null,
-    optimize: r.optimize && st.optimize.status !== "done" ? r.optimize : null,
-    summaries: r.summaries && langs.length ? { ...r.summaries, languages: langs } : null,
+    transcribe: r.transcribe && (st.transcribe.status !== "done" || !meta.transcript)
+      ? (gone(st.transcribe) ? { ...r.transcribe, ...settings.transcribe } : r.transcribe)
+      : null,
+    optimize: r.optimize && st.optimize.status !== "done"
+      ? (gone(st.optimize) ? { ...r.optimize, ...settings.optimize } : r.optimize)
+      : null,
+    summaries: r.summaries && langs.length
+      ? { ...r.summaries, ...(summariesGone ? settings.summarize : {}), languages: langs }
+      : null,
   };
   return req.transcribe || req.optimize || req.summaries ? req : null;
 }
@@ -69,7 +78,7 @@ export default function ProjectView(props: {
   };
 
   const err = firstError(meta);
-  const retry = retryRequest(meta);
+  const retry = retryRequest(meta, settings);
   const usage = meta.usage.reduce(
     (acc, u) => ({ audio: acc.audio + u.audioSec, tokens: acc.tokens + u.inputTokens + u.outputTokens }),
     { audio: 0, tokens: 0 },

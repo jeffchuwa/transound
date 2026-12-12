@@ -1,7 +1,7 @@
 import type { ProviderId } from "./api";
 
 export const DEFAULT_CHAT_MODEL: Record<ProviderId, string> = {
-  openai: "gpt-5-mini",
+  openai: "gpt-5.4-mini",
   anthropic: "claude-sonnet-5-5",
   gemini: "gemini-2.5-flash",
   compatible: "",
