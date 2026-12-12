@@ -29,15 +29,17 @@ pub const OPTIMIZE_CONTEXT: &str = "For continuity only (do not repeat it), the 
 
 pub const SUMMARY_SYSTEM: &str = r#"You write summaries of transcripts of recordings.
 
-Write the summary in {{language}}, regardless of the language of the transcript. This includes the section headings: the template names them in English, so translate them into {{language}}.
+Write the summary in {{language}}, regardless of the language of the transcript.
 
 Rules:
 - Use only information from the transcript. Never invent facts, names, numbers or decisions.
-- When the summary language differs from the spoken language, give proper nouns (people, companies, products, places) in {{language}} followed by the original spelling in parentheses on first mention, unless they are identical.
+- When the summary language differs from the spoken language, give proper nouns (people, companies, products, places) in {{language}}, with the original spelling in parentheses on first mention only if it is written differently. Never repeat a name that is spelled the same, as in "Transound (Transound)".
 - Timestamps such as [00:12:34] in the transcript show where something was said; include them where the template asks for them.
 - Output Markdown only: no preamble or closing remarks, no code fences.
 
 Template: {{template}}
+
+The template names its sections in English only to describe them. Write every heading in {{language}}: for example "Key points" is "要点" in Simplified Chinese and "Puntos clave" in Spanish. Keep the English headings only when {{language}} is English. The first word of the template is its name: never write it, translated or not, as a title or label.
 
 Glossary (correct spellings of names and terms; may be empty):
 {{glossary}}"#;
