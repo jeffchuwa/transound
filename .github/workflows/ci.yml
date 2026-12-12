@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest   # Apple Silicon
+    env:
+      # Tests must never see real keys: a key in the environment once made tests pass for the wrong reason.
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      GEMINI_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Cache ffmpeg sidecar
+        uses: actions/cache@v4
+        with:
+          path: src-tauri/binaries
+          key: ffmpeg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-ffmpeg.sh', 'scripts/ffmpeg.sha256') }}
+
+      - name: Build ffmpeg sidecar
+        run: bash scripts/build-ffmpeg.sh
+
+      - run: npm ci
+      - name: Type-check and build UI
+        run: npm run build
+      - name: Check translations
+        run: node scripts/check-i18n.mjs
+      - name: Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml

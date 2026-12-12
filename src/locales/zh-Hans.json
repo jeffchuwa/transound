@@ -1,0 +1,321 @@
+{
+  "app": {
+    "name": "Transound",
+    "tagline": "录音转写、整理与摘要"
+  },
+  "common": {
+    "save": "保存",
+    "cancel": "取消",
+    "close": "关闭",
+    "delete": "删除",
+    "remove": "移除",
+    "edit": "编辑",
+    "copy": "拷贝",
+    "copied": "已拷贝",
+    "retry": "重试",
+    "start": "开始",
+    "loading": "正在载入…",
+    "done": "完成",
+    "default": "默认",
+    "reset": "恢复默认",
+    "add": "添加",
+    "test": "测试连接",
+    "openSettings": "打开设置",
+    "system": "跟随系统",
+    "on": "开",
+    "off": "关",
+    "model": "模型",
+    "provider": "服务商",
+    "language": "语言",
+    "minutes": "{{n}} 分钟",
+    "tokens": "{{n}} tokens"
+  },
+  "sidebar": {
+    "search": "搜索",
+    "empty": "还没有录音",
+    "drop": "把音频文件拖到这里",
+    "choose": "或点按选择文件",
+    "today": "今天",
+    "yesterday": "昨天",
+    "earlier": "更早"
+  },
+  "status": {
+    "new": "未开始",
+    "queued": "排队中",
+    "running": "处理中",
+    "done": "完成",
+    "error": "失败",
+    "cancelled": "已停止",
+    "idle": "未开始",
+    "skipped": "已跳过"
+  },
+  "steps": {
+    "prepare": "准备",
+    "transcribe": "转写",
+    "optimize": "整理",
+    "summary": "摘要"
+  },
+  "welcome": {
+    "title": "拖入一段录音即可开始",
+    "body": "Transound 会转写录音、清理并重新组织文字，再用你选择的语言生成摘要。",
+    "choose": "选择文件…",
+    "formats": "支持 MP3、M4A、WAV、AIFF、FLAC、OGG/Opus、WebM、WMA、AMR、MP4、MOV 等",
+    "needKey": "请先在设置中填写 OpenAI API 密钥。",
+    "noFfmpeg": "内置的音频解码器缺失，请重新安装 Transound。"
+  },
+  "project": {
+    "rerun": "重新处理",
+    "rerunTranscribe": "重新转写…",
+    "rerunOptimize": "重新整理…",
+    "rerunSummary": "重新摘要…",
+    "addLanguage": "添加摘要语言…",
+    "export": "导出",
+    "reveal": "在访达中显示",
+    "deleteConfirm": "从资料库中删除“{{title}}”？原始音频文件不受影响。",
+    "cancelRun": "停止",
+    "start": "开始处理…",
+    "sourceMissing": "原始文件",
+    "usage": "用量",
+    "tabs": {
+      "transcript": "原文",
+      "optimized": "整理稿",
+      "summary": "摘要"
+    },
+    "notYet": "暂无内容。",
+    "notYetOptimized": "还没有整理稿。",
+    "runOptimize": "立即整理…",
+    "runSummary": "立即摘要…",
+    "generating": "正在生成…",
+    "version": "版本 {{n}}",
+    "edited": "已编辑",
+    "removeSummary": "移除此摘要",
+    "removeSummaryConfirm": "移除{{lang}}摘要及其所有版本？",
+    "renameHint": "点按以重命名",
+    "unsaved": "有未保存的修改。",
+    "editHint": "修改会保存到当前版本，后续步骤将使用修改后的内容。"
+  },
+  "export": {
+    "md": "Markdown (.md)",
+    "txt": "纯文本 (.txt)",
+    "docx": "Word (.docx)",
+    "pdf": "PDF（打印…）",
+    "srt": "字幕 (.srt)",
+    "vtt": "字幕 (.vtt)",
+    "bundle": "全部导出到文件夹…",
+    "done": "已导出",
+    "show": "在访达中显示"
+  },
+  "run": {
+    "title": "处理录音",
+    "titleMany": "处理 {{n}} 段录音",
+    "transcription": "转写",
+    "optimize": "整理文字稿",
+    "summary": "摘要",
+    "spokenLanguage": "录音语言",
+    "auto": "自动识别",
+    "speakers": "区分说话人",
+    "speakersHint": "将使用支持区分说话人的模型。长录音中说话人标签可能前后不完全一致。",
+    "style": "风格",
+    "template": "模板",
+    "languages": "摘要语言",
+    "otherLanguage": "其他语言…",
+    "dontAsk": "下次直接使用这些设置，不再询问",
+    "saveDefaults": "设为默认",
+    "missingKey": "尚未填写 {{provider}} 的 API 密钥。",
+    "noTranscribe": "Claude 不能转写音频，请换一个服务商。",
+    "chooseLanguage": "请至少选择一种语言。"
+  },
+  "styles": {
+    "clean": "清理",
+    "readable": "通顺",
+    "structured": "结构化",
+    "cleanHint": "接近逐字：删除语气词和口误，修正标点。",
+    "readableHint": "整理成通顺的句子和段落，适度改写。",
+    "structuredHint": "在通顺的基础上按话题分节并加小标题。"
+  },
+  "templates": {
+    "brief": "简要",
+    "detailed": "详细",
+    "minutes": "会议纪要",
+    "lecture": "课堂笔记",
+    "interview": "访谈"
+  },
+  "spoken": {
+    "auto": "自动识别",
+    "zh": "中文",
+    "en": "英语",
+    "ja": "日语",
+    "ko": "韩语",
+    "es": "西班牙语",
+    "fr": "法语",
+    "de": "德语",
+    "pt": "葡萄牙语",
+    "ru": "俄语",
+    "it": "意大利语",
+    "vi": "越南语"
+  },
+  "settings": {
+    "title": "设置",
+    "tabs": {
+      "general": "通用",
+      "providers": "服务商",
+      "defaults": "默认选项",
+      "prompts": "提示词与词汇表",
+      "updates": "更新与关于"
+    },
+    "uiLanguage": "界面语言",
+    "theme": "外观",
+    "light": "浅色",
+    "dark": "深色",
+    "askBeforeRun": "每次导入录音时询问处理方式",
+    "autoOptimize": "转写完成后自动整理",
+    "autoSummarize": "自动生成摘要",
+    "notify": "后台处理完成时通知我",
+    "exportDir": "默认导出文件夹",
+    "chooseFolder": "选择…",
+    "libraryDir": "资料库位置",
+    "apiKey": "API 密钥",
+    "keySaved": "已保存在钥匙串中",
+    "keyMissing": "未设置",
+    "keyPlaceholder": "粘贴你的 API 密钥",
+    "baseUrl": "服务器地址",
+    "baseUrlHint": "留空则使用官方地址。",
+    "compatName": "名称",
+    "compatHint": "任何兼容 OpenAI 接口的服务：DeepSeek、通义千问、Groq、OpenRouter、Ollama、LM Studio…",
+    "connected": "连接成功 · 可用模型 {{n}} 个",
+    "getKey": "获取密钥",
+    "anthropicNote": "Claude 用于整理和摘要，不能转写音频。",
+    "stepTranscribe": "转写",
+    "stepOptimize": "整理",
+    "stepSummarize": "摘要",
+    "summaryLanguagesHint": "不选则跟随界面语言。",
+    "glossary": "词汇表",
+    "glossaryHint": "需要正确拼写的人名和术语，用逗号或换行分隔。每个步骤都会用到。",
+    "customTemplates": "自定义摘要模板",
+    "templateName": "模板名称",
+    "templatePrompt": "要求",
+    "builtinPrompts": "内置提示词",
+    "builtinHint": "高级选项。覆盖某条提示词可改变 Transound 对模型的指示；清空即恢复内置内容。",
+    "override": "覆盖",
+    "overridden": "已覆盖",
+    "autoUpdate": "自动检查更新",
+    "checkNow": "立即检查",
+    "version": "版本 {{v}}",
+    "upToDate": "Transound 已是最新版本。",
+    "checking": "正在检查…",
+    "website": "源代码与发布页",
+    "privacy": "音频和文字只会发送给你在每个步骤选择的服务商。Transound 没有自己的服务器，不收集任何数据。",
+    "keyOptional": "未设置密钥（可选）"
+  },
+  "update": {
+    "available": "Transound {{v}} 已发布。",
+    "notes": "新功能",
+    "install": "更新并重新启动",
+    "later": "稍后",
+    "downloading": "正在下载… {{p}}%",
+    "busy": "当前任务完成后即可更新。",
+    "failed": "更新失败：{{msg}}"
+  },
+  "errors": {
+    "no_key": {
+      "title": "缺少 API 密钥",
+      "hint": "请在 设置 → 服务商 中填写该服务商的密钥。"
+    },
+    "invalid_key": {
+      "title": "API 密钥被拒绝",
+      "hint": "请在 设置 → 服务商 中检查密钥，可能输错或已被撤销。"
+    },
+    "quota": {
+      "title": "余额或额度不足",
+      "hint": "请在服务商的账单页面充值或提高额度，然后重试。"
+    },
+    "rate_limit": {
+      "title": "请求过于频繁",
+      "hint": "服务商正在限流，请稍等一分钟后重试。"
+    },
+    "too_large": {
+      "title": "超出该模型的限制",
+      "hint": "请换一个上限更高的模型。"
+    },
+    "model_not_found": {
+      "title": "模型不可用",
+      "hint": "请在 设置 → 默认选项 中换一个模型；你的账户可能无权使用该模型。"
+    },
+    "bad_request": {
+      "title": "服务商拒绝了请求",
+      "hint": "详见下方信息。更换模型通常可以解决。"
+    },
+    "server": {
+      "title": "服务商出现故障",
+      "hint": "通常是暂时的，请稍后重试。"
+    },
+    "network": {
+      "title": "网络问题",
+      "hint": "请检查网络连接后重试。"
+    },
+    "timeout": {
+      "title": "请求超时",
+      "hint": "请重试；如果经常发生，可换一个更快的模型。"
+    },
+    "region": {
+      "title": "所在地区不受支持",
+      "hint": "该服务商不为你所在的地区提供服务，请换一个服务商。"
+    },
+    "blocked": {
+      "title": "被服务商的安全过滤拦截",
+      "hint": "请换一个服务商或模型。"
+    },
+    "empty": {
+      "title": "没有返回内容",
+      "hint": "录音中可能没有语音，或模型没有输出。请重试或换一个模型。"
+    },
+    "unsupported_audio": {
+      "title": "无法读取此文件",
+      "hint": "文件可能已损坏，或不是音频录音。"
+    },
+    "no_audio": {
+      "title": "没有找到音频",
+      "hint": "该文件不含音轨。"
+    },
+    "source_missing": {
+      "title": "找不到原始文件",
+      "hint": "文件可能已被移动或删除，请重新导入。"
+    },
+    "ffmpeg": {
+      "title": "音频处理失败",
+      "hint": "如果反复出现，请重新安装 Transound。"
+    },
+    "no_base_url": {
+      "title": "缺少服务器地址",
+      "hint": "请在 设置 → 服务商 中填写 OpenAI 兼容服务器的地址。"
+    },
+    "no_transcript": {
+      "title": "还没有转写稿",
+      "hint": "请先转写录音。"
+    },
+    "unsupported": {
+      "title": "不支持",
+      "hint": "请为该步骤换一个服务商。"
+    },
+    "busy": {
+      "title": "正在处理中",
+      "hint": "请等待完成，或先停止。"
+    },
+    "cancelled": {
+      "title": "已停止",
+      "hint": ""
+    },
+    "keychain": {
+      "title": "钥匙串错误",
+      "hint": "请允许 Transound 访问钥匙串，然后重试。"
+    },
+    "no_timestamps": {
+      "title": "没有详细的时间戳",
+      "hint": "字幕需要带时间戳的模型，例如 whisper-1 或开启区分说话人。"
+    },
+    "unknown": {
+      "title": "出了点问题",
+      "hint": "详见下方信息。"
+    }
+  }
+}

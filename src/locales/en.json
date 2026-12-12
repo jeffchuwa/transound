@@ -1,0 +1,321 @@
+{
+  "app": {
+    "name": "Transound",
+    "tagline": "Transcribe, polish and summarize recordings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "remove": "Remove",
+    "edit": "Edit",
+    "copy": "Copy",
+    "copied": "Copied",
+    "retry": "Retry",
+    "start": "Start",
+    "loading": "Loading…",
+    "done": "Done",
+    "default": "Default",
+    "reset": "Reset",
+    "add": "Add",
+    "test": "Test connection",
+    "openSettings": "Open Settings",
+    "system": "System",
+    "on": "On",
+    "off": "Off",
+    "model": "Model",
+    "provider": "Provider",
+    "language": "Language",
+    "minutes": "{{n}} min",
+    "tokens": "{{n}} tokens"
+  },
+  "sidebar": {
+    "search": "Search",
+    "empty": "No recordings yet",
+    "drop": "Drop audio files here",
+    "choose": "or click to choose",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier"
+  },
+  "status": {
+    "new": "Not started",
+    "queued": "Queued",
+    "running": "Processing",
+    "done": "Done",
+    "error": "Failed",
+    "cancelled": "Cancelled",
+    "idle": "Not started",
+    "skipped": "Skipped"
+  },
+  "steps": {
+    "prepare": "Prepare",
+    "transcribe": "Transcribe",
+    "optimize": "Optimize",
+    "summary": "Summary"
+  },
+  "welcome": {
+    "title": "Drop a recording to begin",
+    "body": "Transound transcribes it, cleans up and reorganizes the text, and writes summaries in the languages you choose.",
+    "choose": "Choose Files…",
+    "formats": "MP3, M4A, WAV, AIFF, FLAC, OGG/Opus, WebM, WMA, AMR, MP4, MOV and more",
+    "needKey": "Add your OpenAI API key in Settings to get started.",
+    "noFfmpeg": "The bundled audio decoder is missing. Please reinstall Transound."
+  },
+  "project": {
+    "rerun": "Re-run",
+    "rerunTranscribe": "Transcribe again…",
+    "rerunOptimize": "Optimize again…",
+    "rerunSummary": "Summarize again…",
+    "addLanguage": "Add summary language…",
+    "export": "Export",
+    "reveal": "Show in Finder",
+    "deleteConfirm": "Delete “{{title}}” from the library? The original audio file is not touched.",
+    "cancelRun": "Stop",
+    "start": "Start processing…",
+    "sourceMissing": "Original file",
+    "usage": "Usage",
+    "tabs": {
+      "transcript": "Original",
+      "optimized": "Optimized",
+      "summary": "Summary"
+    },
+    "notYet": "Not available yet.",
+    "notYetOptimized": "No optimized version yet.",
+    "runOptimize": "Optimize now…",
+    "runSummary": "Summarize now…",
+    "generating": "Writing…",
+    "version": "Version {{n}}",
+    "edited": "edited",
+    "removeSummary": "Remove this summary",
+    "removeSummaryConfirm": "Remove the {{lang}} summary and all its versions?",
+    "renameHint": "Click to rename",
+    "unsaved": "You have unsaved edits.",
+    "editHint": "Edits are saved to this version and used by later steps."
+  },
+  "export": {
+    "md": "Markdown (.md)",
+    "txt": "Plain text (.txt)",
+    "docx": "Word (.docx)",
+    "pdf": "PDF (Print…)",
+    "srt": "Subtitles (.srt)",
+    "vtt": "Subtitles (.vtt)",
+    "bundle": "Everything to a folder…",
+    "done": "Exported",
+    "show": "Show in Finder"
+  },
+  "run": {
+    "title": "Process recording",
+    "titleMany": "Process {{n}} recordings",
+    "transcription": "Transcription",
+    "optimize": "Optimize transcript",
+    "summary": "Summaries",
+    "spokenLanguage": "Spoken language",
+    "auto": "Detect automatically",
+    "speakers": "Label speakers",
+    "speakersHint": "Uses a speaker-aware model. Labels may not stay consistent across long recordings.",
+    "style": "Style",
+    "template": "Template",
+    "languages": "Summary languages",
+    "otherLanguage": "Other language…",
+    "dontAsk": "Use these settings without asking next time",
+    "saveDefaults": "Save as defaults",
+    "missingKey": "No API key for {{provider}}.",
+    "noTranscribe": "Claude can't transcribe audio; choose another provider.",
+    "chooseLanguage": "Choose at least one language."
+  },
+  "styles": {
+    "clean": "Clean",
+    "readable": "Readable",
+    "structured": "Structured",
+    "cleanHint": "Near-verbatim: removes fillers and false starts, fixes punctuation.",
+    "readableHint": "Fluent sentences and paragraphs, light rephrasing.",
+    "structuredHint": "Readable, plus topic sections with headings."
+  },
+  "templates": {
+    "brief": "Brief",
+    "detailed": "Detailed",
+    "minutes": "Meeting minutes",
+    "lecture": "Lecture notes",
+    "interview": "Interview"
+  },
+  "spoken": {
+    "auto": "Detect automatically",
+    "zh": "Chinese",
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "pt": "Portuguese",
+    "ru": "Russian",
+    "it": "Italian",
+    "vi": "Vietnamese"
+  },
+  "settings": {
+    "title": "Settings",
+    "tabs": {
+      "general": "General",
+      "providers": "Providers",
+      "defaults": "Defaults",
+      "prompts": "Prompts & Glossary",
+      "updates": "Updates & About"
+    },
+    "uiLanguage": "Interface language",
+    "theme": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "askBeforeRun": "Ask how to process each new recording",
+    "autoOptimize": "Optimize automatically after transcription",
+    "autoSummarize": "Summarize automatically",
+    "notify": "Notify me when processing finishes in the background",
+    "exportDir": "Default export folder",
+    "chooseFolder": "Choose…",
+    "libraryDir": "Library location",
+    "apiKey": "API key",
+    "keySaved": "Saved in Keychain",
+    "keyMissing": "Not set",
+    "keyPlaceholder": "Paste your API key",
+    "baseUrl": "Server address",
+    "baseUrlHint": "Leave empty for the official endpoint.",
+    "compatName": "Name",
+    "compatHint": "Any server that speaks the OpenAI API: DeepSeek, Qwen, Groq, OpenRouter, Ollama, LM Studio…",
+    "connected": "Connected · {{n}} models available",
+    "getKey": "Get a key",
+    "anthropicNote": "Claude is used for optimizing and summarizing. It can't transcribe audio.",
+    "stepTranscribe": "Transcription",
+    "stepOptimize": "Optimize",
+    "stepSummarize": "Summaries",
+    "summaryLanguagesHint": "Leave empty to follow the interface language.",
+    "glossary": "Glossary",
+    "glossaryHint": "Names and terms to spell correctly, separated by commas or new lines. Used in every step.",
+    "customTemplates": "Custom summary templates",
+    "templateName": "Template name",
+    "templatePrompt": "Instructions",
+    "builtinPrompts": "Built-in prompts",
+    "builtinHint": "Advanced. Override a prompt to change how Transound instructs the model; clear it to go back to the built-in text.",
+    "override": "Override",
+    "overridden": "Overridden",
+    "autoUpdate": "Check for updates automatically",
+    "checkNow": "Check Now",
+    "version": "Version {{v}}",
+    "upToDate": "Transound is up to date.",
+    "checking": "Checking…",
+    "website": "Source code & releases",
+    "privacy": "Your audio and text go only to the provider you choose for each step. Transound has no servers and collects no data.",
+    "keyOptional": "No key (optional)"
+  },
+  "update": {
+    "available": "Transound {{v}} is available.",
+    "notes": "What's new",
+    "install": "Update & Relaunch",
+    "later": "Later",
+    "downloading": "Downloading… {{p}}%",
+    "busy": "You can update once the current job finishes.",
+    "failed": "Update failed: {{msg}}"
+  },
+  "errors": {
+    "no_key": {
+      "title": "API key missing",
+      "hint": "Add the key for this provider in Settings → Providers."
+    },
+    "invalid_key": {
+      "title": "The API key was rejected",
+      "hint": "Check the key in Settings → Providers; it may be mistyped or revoked."
+    },
+    "quota": {
+      "title": "Out of credit or quota",
+      "hint": "Add credit or raise your limit in the provider's billing page, then retry."
+    },
+    "rate_limit": {
+      "title": "Too many requests",
+      "hint": "The provider is limiting requests. Wait a minute and retry."
+    },
+    "too_large": {
+      "title": "Too large for this model",
+      "hint": "Try a model with a larger limit."
+    },
+    "model_not_found": {
+      "title": "Model not available",
+      "hint": "Pick another model in Settings → Defaults; your account may not have access to this one."
+    },
+    "bad_request": {
+      "title": "The provider rejected the request",
+      "hint": "See the details below. Changing the model often helps."
+    },
+    "server": {
+      "title": "The provider had a problem",
+      "hint": "This is usually temporary. Retry in a moment."
+    },
+    "network": {
+      "title": "Network problem",
+      "hint": "Check your internet connection and retry."
+    },
+    "timeout": {
+      "title": "The request timed out",
+      "hint": "Retry. If it keeps happening, try a faster model."
+    },
+    "region": {
+      "title": "Not available in your region",
+      "hint": "This provider doesn't serve your location. Try another provider."
+    },
+    "blocked": {
+      "title": "Blocked by the provider's safety filter",
+      "hint": "Try another provider or model."
+    },
+    "empty": {
+      "title": "Nothing came back",
+      "hint": "The recording may contain no speech, or the model returned nothing. Retry or try another model."
+    },
+    "unsupported_audio": {
+      "title": "Can't read this file",
+      "hint": "The file may be damaged or not an audio recording."
+    },
+    "no_audio": {
+      "title": "No audio found",
+      "hint": "This file has no audio track."
+    },
+    "source_missing": {
+      "title": "Original file not found",
+      "hint": "It may have been moved or deleted. Import it again."
+    },
+    "ffmpeg": {
+      "title": "Audio processing failed",
+      "hint": "Reinstall Transound if this keeps happening."
+    },
+    "no_base_url": {
+      "title": "Server address missing",
+      "hint": "Set the address of your OpenAI-compatible server in Settings → Providers."
+    },
+    "no_transcript": {
+      "title": "No transcript yet",
+      "hint": "Transcribe the recording first."
+    },
+    "unsupported": {
+      "title": "Not supported",
+      "hint": "Choose another provider for this step."
+    },
+    "busy": {
+      "title": "Already processing",
+      "hint": "Wait for it to finish or stop it first."
+    },
+    "cancelled": {
+      "title": "Stopped",
+      "hint": ""
+    },
+    "keychain": {
+      "title": "Keychain error",
+      "hint": "Allow Transound to access the Keychain, then try again."
+    },
+    "no_timestamps": {
+      "title": "No detailed timestamps",
+      "hint": "Subtitles need a model with timestamps, such as whisper-1 or speaker labels."
+    },
+    "unknown": {
+      "title": "Something went wrong",
+      "hint": "See the details below."
+    }
+  }
+}

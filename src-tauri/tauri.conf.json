@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Transound",
+  "mainBinaryName": "Transound",
+  "version": "0.1.0",
+  "identifier": "com.jeffchuwa.transound",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Transound",
+        "width": 1220,
+        "height": 800,
+        "minWidth": 920,
+        "minHeight": 600,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": { "x": 18, "y": 22 },
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data:; media-src 'self' asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$APPDATA/library/**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "createUpdaterArtifacts": true,
+    "category": "Productivity",
+    "shortDescription": "Transcribe, polish and summarize recordings",
+    "longDescription": "Transound turns audio recordings into a transcript, a cleaned-up and reorganized version, and summaries in the languages you choose, using OpenAI, Anthropic or Gemini.",
+    "copyright": "© 2026 jeffchuwa. MIT License.",
+    "externalBin": ["binaries/ffmpeg"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["mp3", "m4a", "aac", "wav", "aiff", "aif", "caf", "flac", "ogg", "oga", "opus", "webm", "wma", "amr", "3gp", "mp4", "mov", "m4v", "mkv"],
+        "name": "Audio Recording",
+        "role": "Viewer"
+      }
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "dmg": {
+        "windowSize": { "width": 600, "height": 380 }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVGRjg0Qjk3RjZDRTlBMDUKUldRRm1zNzJsMHY0NzhuUWhrNEI3bjd3V3dxY2xuZ1cxVFpNSnNhMWcxNFlpQ2lFaU1UamEvNFgK",
+      "endpoints": ["https://github.com/jeffchuwa/transound/releases/latest/download/latest.json"]
+    }
+  }
+}

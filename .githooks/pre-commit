@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets or use a non-noreply author email.
+# Enable once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+
+email="$(git config user.email || true)"
+if [[ "$email" != *@users.noreply.github.com ]]; then
+  echo "pre-commit: author email must be your GitHub noreply address (this repo is public)." >&2
+  echo "  git config user.email <id>+<user>@users.noreply.github.com" >&2
+  exit 1
+fi
+
+files="$(git diff --cached --name-only --diff-filter=ACM)"
+[[ -z "$files" ]] && exit 0
+
+bad=0
+while IFS= read -r f; do
+  case "$f" in
+    *.key|*.p12|*.pem|*.mobileprovision|.env|.env.*)
+      echo "pre-commit: refusing to commit secret-like file: $f" >&2; bad=1 ;;
+  esac
+done <<< "$files"
+
+# Patterns: OpenAI / Anthropic / Google keys, private key blocks, Tauri/minisign secret keys.
+pattern='(sk-(proj-|ant-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|dW50cnVzdGVkIGNvbW1lbnQ6IHJzaWduIGVuY3J5cHRlZCBzZWNyZXQga2V5|untrusted comment: (rsign|minisign) encrypted secret key)'
+if git diff --cached -U0 -- $files | grep -E '^\+' | grep -Eq "$pattern"; then
+  echo "pre-commit: staged changes look like they contain an API key or private key:" >&2
+  git diff --cached -U0 -- $files | grep -E '^\+' | grep -En "$pattern" | sed -E 's/(.{12}).*/\1…/' >&2
+  bad=1
+fi
+exit $bad
