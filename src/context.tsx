@@ -38,3 +38,10 @@ export function defaultRequest(settings: Settings, uiLang: string): RunRequest {
       : null,
   };
 }
+
+/** True when a step in the defaults uses a provider that needs a key and has none. */
+export function missingKey(settings: Settings, keys: Record<ProviderId, boolean>): boolean {
+  return [settings.transcribe.provider, settings.optimize.provider, settings.summarize.provider].some(
+    (p) => p !== "compatible" && !keys[p],
+  );
+}

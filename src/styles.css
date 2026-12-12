@@ -88,7 +88,11 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; background: var(--c
   width: 260px; flex-shrink: 0; background: var(--sidebar); border-right: 1px solid var(--border);
   display: flex; flex-direction: column;
 }
-.sidebar-top { height: 44px; flex-shrink: 0; }
+.sidebar-top { height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px; }
+.gear { position: relative; display: inline-flex; padding: 5px; border-radius: 6px; }
+.gear:hover { background: var(--hover); }
+.gear.attention { color: var(--accent); }
+.gear.attention::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--err); border: 1.5px solid var(--sidebar); }
 .search { padding: 0 12px 8px; }
 .search input { width: 100%; background: var(--bg); border-color: var(--border); }
 .project-list { flex: 1; overflow-y: auto; padding: 0 8px; }

@@ -5,7 +5,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { api, toError, type Bootstrap, type ProjectData, type ProjectMeta, type ProviderId, type Settings } from "./api";
 import i18n, { describeError } from "./i18n";
-import { AppContext, defaultRequest, type AppContextValue, type RunMode, type SettingsTab } from "./context";
+import { AppContext, defaultRequest, missingKey, type AppContextValue, type RunMode, type SettingsTab } from "./context";
 import { AUDIO_EXTENSIONS } from "./constants";
 import { checkForUpdate, installUpdate, type UpdateState } from "./updater";
 import Sidebar from "./components/Sidebar";
@@ -36,6 +36,8 @@ export default function App() {
   const settingsRef = useRef<Settings | null>(null);
   selectedRef.current = selectedId;
   settingsRef.current = settings;
+  const keysRef = useRef<Record<ProviderId, boolean> | null>(null);
+  keysRef.current = keys;
 
   const uiLang: "en" | "zh-Hans" = useMemo(() => {
     if (!settings || !boot) return "en";
@@ -152,7 +154,10 @@ export default function App() {
       unsubs.push(await listen<string[]>("open-files", (e) => startImport(e.payload)));
       unsubs.push(await listen<string>("menu", (e) => {
         if (e.payload === "open") chooseFiles();
-        else if (e.payload === "settings") setSettingsTab("general");
+        else if (e.payload === "settings") {
+          const s = settingsRef.current, k = keysRef.current;
+          setSettingsTab(s && k && missingKey(s, k) ? "providers" : "general");
+        }
         else if (e.payload === "about") setSettingsTab("updates");
         else if (e.payload === "check_updates") {
           setSettingsTab("updates");

@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { useApp } from "../context";
+import { missingKey, useApp } from "../context";
 
 export default function Welcome({ onChoose }: { onChoose: () => void }) {
   const { t } = useTranslation();
   const { keys, settings, boot, openSettings } = useApp();
-  const needsKey = !keys[settings.transcribe.provider] && settings.transcribe.provider !== "compatible";
+  const needsKey = missingKey(settings, keys);
   return (
     <div className="welcome">
       <div className="welcome-icon">
